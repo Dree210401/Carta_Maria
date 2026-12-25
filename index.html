@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eee9dc">
+  <meta name="theme-color" content="#18392f">
   <title>Una carta para María</title>
 
   <style>
@@ -14,11 +14,107 @@
 
     body {
       margin: 0;
-      padding: 40px 18px;
+      min-height: 100vh;
       background: #eee9dc;
       color: #39382f;
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1.85;
+    }
+
+    /* PORTADA */
+
+    .cover {
+      min-height: 100vh;
+      background: #18392f;
+      color: #f5efdf;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .cover-content {
+      max-width: 420px;
+      width: 100%;
+      border: 1px solid #9c8659;
+      padding: 55px 25px;
+    }
+
+    .cover-ornament {
+      color: #c6ad77;
+      letter-spacing: 8px;
+      font-size: 15px;
+      margin-bottom: 35px;
+    }
+
+    .cover-subtitle {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: #d1c39f;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      font-size: 35px;
+      font-weight: normal;
+      font-style: italic;
+      margin: 25px 0 10px;
+    }
+
+    .cover-recipient {
+      color: #d1c39f;
+      font-size: 18px;
+      margin-bottom: 35px;
+    }
+
+    .envelope {
+      width: 100px;
+      height: 70px;
+      border: 1px solid #c6ad77;
+      margin: 0 auto 35px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c6ad77;
+      font-size: 28px;
+    }
+
+    .open-button {
+      background: transparent;
+      color: #f5efdf;
+      border: 1px solid #c6ad77;
+      padding: 13px 30px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .open-button:hover {
+      background: #c6ad77;
+      color: #18392f;
+    }
+
+    .cover-footer {
+      margin-top: 45px;
+      font-size: 12px;
+      color: #c6ad77;
+      letter-spacing: 2px;
+    }
+
+    /* CARTA */
+
+    .letter-page {
+      display: none;
+      padding: 40px 18px;
+      background: #eee9dc;
+      min-height: 100vh;
+    }
+
+    .letter-page.visible {
+      display: block;
     }
 
     .letter {
@@ -49,14 +145,6 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       margin: 0;
-    }
-
-    .header h1 {
-      color: #344b3b;
-      font-size: 29px;
-      font-weight: normal;
-      font-style: italic;
-      margin: 14px 0 0;
     }
 
     .divider {
@@ -105,8 +193,40 @@
       letter-spacing: 2px;
     }
 
+    /* BOTON PARA CERRAR */
+
+    .close-container {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .close-button {
+      background: #18392f;
+      color: #f5efdf;
+      border: 1px solid #c6ad77;
+      padding: 13px 30px;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .close-button:hover {
+      background: #c6ad77;
+      color: #18392f;
+    }
+
     @media (max-width: 600px) {
-      body {
+      .cover-content {
+        padding: 45px 18px;
+      }
+
+      .cover h1 {
+        font-size: 30px;
+      }
+
+      .letter-page {
         padding: 15px 10px;
       }
 
@@ -119,10 +239,6 @@
         margin-bottom: 35px;
       }
 
-      .header h1 {
-        font-size: 25px;
-      }
-
       .content p {
         font-size: 15px;
         line-height: 1.9;
@@ -133,69 +249,137 @@
 
 <body>
 
-  <main class="letter">
+  <!-- PORTADA CERRADA -->
 
-    <div class="ornament">✦ ❧ ✦</div>
+  <section class="cover" id="cover">
 
-    <header class="header">
-      <p>Navidad · 25 de diciembre</p>
-      <h1>Una carta para ti</h1>
-      <div class="divider"></div>
-    </header>
+    <div class="cover-content">
 
-    <section class="content">
+      <div class="cover-ornament">✦ ❧ ✦</div>
 
-      <div class="greeting">
-        Querida Maria,
+      <div class="cover-subtitle">
+        Una correspondencia especial
       </div>
 
-      <p>
-        Espero te encuentres bien y que estés pasando una bonita
-        Navidad. Discúlpame si este mensaje no tiene una estructura
-        clara, hace ya tiempo que no escribo uno así.
-      </p>
+      <h1>Una carta para ti</h1>
 
-      <p>
-        Nos conocemos hace 10 años y unos 5 desde que tenemos
-        esta linda amistad, sé que no nos vemos muy seguido y
-        me disculpo por eso, y agradezco que puedas aceptarme
-        de esta manera.
-      </p>
+      <div class="cover-recipient">
+        Maria Guadalupe Gonzales Quiquia
+      </div>
 
-      <p>
-        Desde el primer momento, pude ver en ti una luz especial,
-        tal vez no lo notes, pero tu trabajo, energía y felicidad
-        es como un faro al que poder acercarse cuando uno está
-        perdido.
-      </p>
+      <div class="envelope">
+        ✉
+      </div>
 
-      <p>
-        Yo, agradezco ser parte de tu vida, y espero algún día
-        poder retribuir lo mucho que haces por mí.
-      </p>
+      <button class="open-button" onclick="openLetter()">
+        Abrir mi carta
+      </button>
 
-      <p>
-        Hoy te escribo deseándote lo mejor en estas fiestas,
-        que el año que viene puedas conseguir todas tus metas
-        y sigas iluminando al mundo.
-      </p>
+      <div class="cover-footer">
+        NAVIDAD · 25 DE DICIEMBRE
+      </div>
 
-      <p>
-        Sabes que, si en algún momento necesitas, estaré para ti.
-      </p>
+    </div>
 
-    </section>
+  </section>
 
-    <footer class="closing">
-      <p>Con mucho cariño,</p>
-      <p class="signature">Andree</p>
-    </footer>
 
-    <div class="footer">
-      FELIZ NAVIDAD
+  <!-- CONTENIDO DE LA CARTA -->
+
+  <main class="letter-page" id="letter">
+
+    <div class="letter">
+
+      <div class="ornament">✦ ❧ ✦</div>
+
+      <header class="header">
+        <p>Navidad · 25 de diciembre</p>
+        <div class="divider"></div>
+      </header>
+
+      <section class="content">
+
+        <div class="greeting">
+          Querida Maria,
+        </div>
+
+        <p>
+          Espero te encuentres bien y que estés pasando una bonita
+          Navidad. Discúlpame si este mensaje no tiene una estructura
+          clara, hace ya tiempo que no escribo uno así.
+        </p>
+
+        <p>
+          Nos conocemos hace 10 años y unos 5 desde que tenemos
+          esta linda amistad, sé que no nos vemos muy seguido y
+          me disculpo por eso, y agradezco que puedas aceptarme
+          de esta manera.
+        </p>
+
+        <p>
+          Desde el primer momento, pude ver en ti una luz especial,
+          tal vez no lo notes, pero tu trabajo, energía y felicidad
+          es como un faro al que poder acercarse cuando uno está
+          perdido.
+        </p>
+
+        <p>
+          Yo, agradezco ser parte de tu vida, y espero algún día
+          poder retribuir lo mucho que haces por mí.
+        </p>
+
+        <p>
+          Hoy te escribo deseándote lo mejor en estas fiestas,
+          que el año que viene puedas conseguir todas tus metas
+          y sigas iluminando al mundo.
+        </p>
+
+        <p>
+          Sabes que, si en algún momento necesitas, estaré para ti.
+        </p>
+
+      </section>
+
+      <footer class="closing">
+        <p>Con mucho cariño,</p>
+        <p class="signature">Andree</p>
+      </footer>
+
+      <div class="footer">
+        FELIZ NAVIDAD
+      </div>
+
+      <!-- BOTON PARA VOLVER A LA PORTADA -->
+
+      <div class="close-container">
+        <button class="close-button" onclick="closeLetter()">
+          ↩ Volver a cerrar la carta
+        </button>
+      </div>
+
     </div>
 
   </main>
 
+
+  <!-- FUNCIONES PARA ABRIR Y CERRAR -->
+
+  <script>
+    function openLetter() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("letter").classList.add("visible");
+
+      window.scrollTo(0, 0);
+    }
+
+    function closeLetter() {
+      document.getElementById("letter").classList.remove("visible");
+      document.getElementById("cover").style.display = "flex";
+
+      window.scrollTo(0, 0);
+    }
+  </script>
+
 </body>
 </html>
+
